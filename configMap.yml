@@ -1,0 +1,10 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: employee-configmap
+
+data:
+  COMPANY: "Facile Info Serv"
+  APP_NAME: "Employee Portal"
+  ENVIRONMENT: "Development"
+  APP_VERSION: "1.0"

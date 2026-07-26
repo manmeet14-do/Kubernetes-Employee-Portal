@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+ name: employee-service
+
+spec:
+ selector:
+  app: employee-app
+ 
+ ports:
+   - port: 80
+     targetPort: 5000
+     nodePort: 30080
+
+ type: NodePort

@@ -1,0 +1,75 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+   name: employee-deployment
+
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: employee-app
+
+
+  template:
+    metadata:
+      labels:
+        app: employee-app
+
+
+    spec:
+      containers:
+       - name: employee-container
+         image: employee-portal:v1
+         imagePullPolicy: Never
+
+         ports:
+           - containerPort: 5000
+
+         env:
+            - name: COMPANY
+              valueFrom:
+                configMapKeyRef:
+                  name: employee-configmap
+                  key: COMPANY
+
+
+            - name: APP_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: employee-configmap
+                  key: APP_NAME
+
+            - name: ENVIRONMENT
+              valueFrom:
+                configMapKeyRef:
+                  name: employee-configmap
+                  key: ENVIRONMENT
+
+            - name: APP_VERSION
+              valueFrom:
+               configMapKeyRef:
+                   name: employee-configmap
+                   key: APP_VERSION
+
+            - name: USERNAME
+              valueFrom:
+               secretKeyRef:
+                   name: employee-secret
+                   key: USERNAME
+
+            - name: PASSWORD
+              valueFrom:
+               secretKeyRef:
+                   name: employee-secret
+                   key: PASSWORD
+
+         volumeMounts:
+            - name: employee-volume
+              mountPath: /data
+
+      volumes:
+         - name: employee-volume
+           persistentVolumeClaim:
+             claimName: employee-pvc
